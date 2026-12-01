@@ -2,7 +2,7 @@
 
 Prototipo académico de una plataforma web para radicar, rastrear y resolver en línea los trámites académicos del pregrado de la Universidad de Antioquia (UdeA), con certificados bilingües español–inglés.
 
-Proyecto de curso de Ingeniería de Sistemas (grupo de 3 estudiantes). Nace de un diagrama de Ishikawa sobre el problema: **trámites académicos lentos, con mucho papeleo y documentos oficiales solo en español**.
+Proyecto de curso de Ingeniería de Sistemas (trabajo individual). Nace de un diagrama de Ishikawa sobre el problema: **trámites académicos lentos, con mucho papeleo y documentos oficiales solo en español**.
 
 > Es un **prototipo académico**, no un sistema oficial de la UdeA. No usar logos, sellos ni marcas oficiales de la universidad. Todo documento generado lleva la marca de agua "PROTOTIPO ACADÉMICO – SIN VALIDEZ OFICIAL". Solo se usan datos ficticios.
 

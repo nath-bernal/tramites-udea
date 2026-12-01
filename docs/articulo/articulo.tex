@@ -1,0 +1,663 @@
+% Artículo del trabajo final: Trámite Claro
+% Compilar con: tectonic articulo.tex   (o xelatex articulo.tex dos veces)
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% --- Idioma y tipografía (XeLaTeX) -------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  ItalicFont = *-italic,
+  BoldItalicFont = *-bolditalic]
+\setmonofont{texgyrecursor}[
+  Extension = .otf,
+  UprightFont = *-regular,
+  BoldFont = *-bold,
+  Scale = 0.95]
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+
+% --- Página y estilo de artículo científico ---------------------------------------------
+\usepackage[letterpaper,top=1.9cm,bottom=2.2cm,left=1.7cm,right=1.7cm,columnsep=0.65cm]{geometry}
+\usepackage{titlesec}
+\usepackage[font=footnotesize,labelfont=bf,labelsep=period]{caption}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+
+\definecolor{verde}{HTML}{026937}
+\definecolor{verdeclaro}{HTML}{E9F5EE}
+\definecolor{gris}{HTML}{64748B}
+\definecolor{rojo}{HTML}{BE123C}
+\definecolor{ambar}{HTML}{B45309}
+
+\titleformat{\section}{\centering\normalsize\scshape}{\Roman{section}.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.2ex plus .3ex}{0.8ex}
+\titleformat{\subsection}{\normalsize\itshape}{\Alph{subsection}.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.9ex plus .2ex}{0.4ex}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parindent}{1em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{gris}Trámite Claro: trámites académicos en línea con certificados bilingües}
+\fancyhead[R]{\footnotesize\color{gris}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+
+\begin{document}
+
+
+% ======================================================================================
+% TÍTULO, RESUMEN Y PALABRAS CLAVE (ancho completo)
+% ======================================================================================
+\twocolumn[
+\begin{@twocolumnfalse}
+  \begin{center}
+    {\LARGE\bfseries Trámite Claro: plataforma web para radicar, rastrear y resolver en línea
+    los trámites académicos de pregrado con certificados bilingües\par}
+    \vspace{0.8em}
+    {\normalsize Natalia Bernal Gutiérrez\par}
+    {\small Programa de Ingeniería de Sistemas, Facultad de Ingeniería, Universidad de Antioquia,
+    Medellín, Colombia\par}
+    {\small\ttfamily natalia.bernalg@udea.edu.co\par}
+  \end{center}
+  \vspace{0.4em}
+  \begin{minipage}{\textwidth}
+    \small
+    \noindent\textbf{\textit{Resumen}---}Los trámites académicos del pregrado (homologación,
+    cancelación de cursos o semestre, certificados y reingreso) dependen de formularios en papel,
+    de aprobaciones manuales en cadena entre varias dependencias y de documentos oficiales que
+    solo se expiden en español, lo que obliga al estudiante a pagar traducciones oficiales cuando
+    los necesita para intercambios, dobles titulaciones o becas. Este trabajo presenta Trámite
+    Claro, un prototipo académico de plataforma web que permite radicar las solicitudes en línea
+    con validación de requisitos, seguir su estado en una línea de tiempo, gestionar la revisión
+    por etapas configurables con plazos y notificaciones, emitir certificados en español e inglés
+    con código de verificación y código QR, y medir los tiempos por trámite y por etapa. La
+    metodología es mixta: un diagnóstico cualitativo con diagrama de Ishikawa, mapa conceptual y
+    modelado de procesos (BPM), y un desarrollo iterativo e incremental en siete fases, validado
+    con pruebas automatizadas, indicadores calculados a partir del historial de cada solicitud y
+    una prueba de usabilidad. El prototipo, construido con Django, PostgreSQL y WeasyPrint y
+    desplegado en la nube con datos ficticios, cubre de punta a punta los cuatro trámites y sirve
+    como base para evaluar la digitalización de trámites que promueven la Ley 2052 de 2020 y el
+    Decreto 088 de 2022.
+
+    \vspace{0.5em}
+    \noindent\textbf{\textit{Palabras clave}---}trámites académicos, gobierno digital, gestión
+    por procesos (BPM), certificados bilingües, verificación con código QR, Django.
+
+    \vspace{0.5em}
+    \noindent\textbf{\textit{Abstract}---}Undergraduate academic procedures (credit transfer,
+    course or term withdrawal, certificates and readmission) rely on paper forms, chained manual
+    approvals across several offices and official documents issued only in Spanish. Trámite
+    Claro is an academic prototype of a web platform to submit, track and resolve these
+    procedures online, with configurable review stages, deadlines, notifications, bilingual
+    certificates verifiable through a QR code, and process metrics.
+
+    \vspace{0.5em}
+    \noindent\textbf{\textit{Keywords}---}academic procedures, digital government, business
+    process management, bilingual certificates, QR verification.
+  \end{minipage}
+  \vspace{1.2em}
+\end{@twocolumnfalse}
+]
+
+% ======================================================================================
+\section{Introducción}
+% ======================================================================================
+Un estudiante de pregrado que quiere homologar cursos, cancelar una materia, pedir un
+certificado o reingresar al programa debe recorrer varias dependencias de la universidad: la
+coordinación de su programa, el comité de carrera y la oficina de Admisiones y Registro. Cada
+paso suele exigir formularios, firmas y documentos físicos, y el estudiante no tiene una forma
+sencilla de saber en qué dependencia está su solicitud ni cuánto falta para que se resuelva.
+
+Este trabajo surge de un proyecto de curso de Ingeniería de Sistemas y responde a dos
+preguntas. \emph{¿Por qué?} Porque los trámites lentos y opacos consumen tiempo de estudiantes
+y funcionarios, y porque los documentos que solo existen en español generan costos de
+traducción y retrasos en oportunidades internacionales. \emph{¿Para qué?} Para mostrar, con un
+prototipo funcional, que estos trámites pueden radicarse, rastrearse y resolverse en línea,
+con trazabilidad completa y con certificados bilingües verificables, en línea con la política
+de gobierno digital del país.
+
+El documento se organiza así: la sección~\ref{sec:problema} describe el problema; las
+secciones~\ref{sec:contexto} y \ref{sec:antecedentes} presentan el contexto y los
+antecedentes; las secciones~\ref{sec:solucion} y \ref{sec:justificacion} exponen la solución y
+su justificación; luego se plantean los objetivos, el marco teórico, la metodología (con
+cronograma y presupuesto) y los resultados esperados.
+
+% ======================================================================================
+\section{Descripción del problema}\label{sec:problema}
+% ======================================================================================
+El problema central, identificado con un diagrama de causa-efecto (Ishikawa)
+\cite{ishikawa}, es que \textbf{los trámites académicos del pregrado son lentos, tienen mucho
+papeleo y producen documentos oficiales solo en español}. Sus causas principales son:
+
+\begin{itemize}
+  \item Formularios en papel o PDF y ausencia de firma electrónica.
+  \item Aprobaciones manuales en cadena entre varias dependencias.
+  \item Requisitos poco claros, que hacen que lleguen documentos incompletos y se devuelvan.
+  \item Falta de seguimiento en línea y de avisos cuando la solicitud cambia de estado.
+  \item Ausencia de tiempos máximos de respuesta y de indicadores visibles.
+  \item Información dispersa sobre cada trámite.
+  \item Certificados solo en español, que obligan a pagar una traducción oficial.
+\end{itemize}
+
+El hueco que aborda este trabajo no es la falta de normas o de tecnología, sino la falta de
+una herramienta integrada que lleve estos trámites concretos a un flujo en línea, con
+trazabilidad de cada paso, plazos por dependencia y documentos bilingües verificables. La
+Fig.~\ref{fig:mapa} resume, en un mapa conceptual, la relación entre los trámites, el problema
+y la solución propuesta.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/mapa-conceptual.png}
+  \caption{Mapa conceptual: trámites académicos del pregrado, el problema que presentan y cómo
+  se transforman con Trámite Claro. Las líneas punteadas relacionan cada funcionalidad con la
+  causa que ataca.}
+  \label{fig:mapa}
+\end{figure*}
+
+% ======================================================================================
+\section{Contexto}\label{sec:contexto}
+% ======================================================================================
+La Universidad de Antioquia es una universidad pública colombiana. El alcance de este trabajo
+se limita a los trámites del pregrado en la sede Medellín y a cuatro tipos de trámite:
+homologación, cancelación de curso o semestre, certificados (de estudios, de notas y de
+contenidos) y reingreso. En ellos intervienen tres dependencias: la Coordinación de programa,
+el Comité de carrera y Admisiones y Registro, además de los estudiantes que los solicitan, los
+funcionarios que los revisan y los administradores que configuran el proceso.
+
+El lector debe tener presentes tres elementos. Primero, cada trámite es una \emph{cadena de
+aprobaciones}: por ejemplo, una homologación pasa por las tres dependencias en ese orden.
+Segundo, muchos estudiantes necesitan sus certificados en inglés para movilidad académica,
+dobles titulaciones, becas o empleo en el exterior. Tercero, el marco normativo colombiano
+empuja la digitalización: la Ley 2052 de 2020 pide que los trámites nuevos se puedan realizar
+totalmente en línea y que las entidades automaticen y digitalicen su gestión interna
+\cite{ley2052}, y el Decreto 088 de 2022 fija lineamientos, plazos y condiciones para
+hacerlo \cite{decreto088}.
+
+Trámite Claro es un \textbf{prototipo académico}: no es un sistema oficial de la universidad,
+no usa sus marcas y trabaja solo con datos ficticios.
+
+% ======================================================================================
+\section{Antecedentes}\label{sec:antecedentes}
+% ======================================================================================
+\textbf{Gobierno digital.} La Encuesta de Gobierno Electrónico de las Naciones Unidas mide
+desde hace más de dos décadas el avance de los países en servicios públicos en línea
+\cite{onu2024}. En Colombia, la Política de Gobierno Digital, cuyos lineamientos generales
+establece hoy el Decreto 767 de 2022 \cite{decreto767}, y la Ley 2052 de 2020 \cite{ley2052}
+orientan a las entidades públicas hacia trámites digitales, automatizados e interoperables.
+
+\textbf{Credenciales académicas digitales y verificables.} Blockcerts, iniciado en el MIT Media
+Lab con Learning Machine y lanzado en 2016, es un estándar abierto para emitir y verificar
+certificados académicos mediante pruebas de integridad registradas en una cadena de bloques
+\cite{blockcerts}. En Europa, las \emph{European Digital Credentials for Learning} permiten a
+las instituciones emitir diplomas y certificados digitales firmados con un sello electrónico,
+que cualquier tercero puede verificar \cite{edc}. Ambas iniciativas muestran que un
+certificado digital con un mecanismo público de verificación puede reemplazar al papel.
+
+\textbf{Gestión por procesos.} La disciplina de gestión de procesos de negocio (BPM) ofrece
+métodos para descubrir, modelar, analizar y automatizar procesos con varias áreas
+responsables \cite{dumas}, y la notación BPMN es el estándar para representarlos
+\cite{bpmn}.
+
+Trámite Claro toma de estos antecedentes la idea de un certificado verificable con un código
+público, pero con una arquitectura más sencilla (código aleatorio, QR y página de
+verificación), y la aplica junto con el modelado por procesos a los trámites académicos de
+pregrado.
+
+% ======================================================================================
+\section{Solución}\label{sec:solucion}
+% ======================================================================================
+La propuesta es \textbf{Trámite Claro}, una plataforma web con tres roles: estudiante,
+funcionario (adscrito a una dependencia) y administrador. La Tabla~\ref{tab:causas} relaciona
+cada causa del diagrama de Ishikawa con la funcionalidad que la ataca.
+
+\begin{table}[t]
+  \centering
+  \caption{Causas del problema y funcionalidad que las ataca}
+  \label{tab:causas}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Causa} & \textbf{Funcionalidad} \\
+    \midrule
+    Formularios en papel o PDF & Radicación 100\,\% en línea \\
+    Requisitos poco claros & Lista de requisitos y validación de documentos antes de radicar \\
+    Sin seguimiento en línea & Línea de tiempo con etapa, dependencia y días transcurridos \\
+    Sin avisos de cambio de estado & Notificaciones en la aplicación y por correo \\
+    Aprobaciones manuales en cadena & Flujo de etapas configurable por trámite \\
+    Sin firma electrónica & Certificado digital con código de verificación y QR \\
+    Certificados solo en español & Certificados en español e inglés desde plantillas \\
+    Sin tiempos máximos & Plazo por etapa y alertas de vencimiento \\
+    Indicadores poco visibles & Tablero de tiempos por trámite y por etapa \\
+    Información dispersa & Catálogo único con guía paso a paso \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Flujo del trámite}
+La Fig.~\ref{fig:flujo} muestra el proceso para una homologación. El estudiante inicia
+sesión, elige el trámite y revisa sus requisitos; diligencia el formulario y adjunta los
+documentos. Si falta un documento obligatorio, el sistema lo señala y no permite radicar. Al
+radicar, se genera un número de radicado (por ejemplo, \texttt{TC-2026-000123}) y se notifica
+al estudiante. En cada etapa, el funcionario de la dependencia responsable puede aprobar (la
+solicitud pasa a la siguiente dependencia o, en la última, se registra), pedir ajustes (el
+estudiante corrige y la solicitud vuelve a la misma etapa) o rechazar, caso en el que se
+notifica el rechazo con su motivo.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\columnwidth]{figuras/diagrama-flujo.png}
+  \caption{Diagrama de flujo de una solicitud de homologación en Trámite Claro.}
+  \label{fig:flujo}
+\end{figure}
+
+\subsection{Estados y trazabilidad}
+Cada solicitud sigue la máquina de estados de la Fig.~\ref{fig:estados}. Todas las
+transiciones pasan por un único servicio que valida que el cambio esté permitido y que el
+actor tenga permiso, y que registra un evento con el estado anterior, el nuevo, la etapa, el
+actor, el comentario y la fecha. Ese historial alimenta la línea de tiempo que ve el
+estudiante y los indicadores del administrador.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      st/.style={draw=verde, fill=verdeclaro, rounded corners=3pt, minimum height=5.5mm,
+                 minimum width=16mm, align=center, inner sep=2pt},
+      ar/.style={-{Stealth[length=1.6mm]}, draw=verde!70!black},
+      lb/.style={font=\tiny, text=gris}]
+    \node[st] (borr) at (0,0) {Borrador};
+    \node[st] (rad) at (2.15,0) {Radicada};
+    \node[st] (rev) at (4.3,0) {En revisión};
+    \node[st, draw=ambar, fill=ambar!10] (aj) at (6.6,0) {Requiere\\ajustes};
+    \node[st] (apr) at (3.2,-1.45) {Aprobada};
+    \node[st, draw=rojo, fill=rojo!8] (rech) at (5.4,-1.45) {Rechazada};
+    \node[st, fill=verde!25] (fin) at (4.3,-2.75) {Finalizada};
+    \draw[ar] (borr) -- node[lb, above]{radicar} (rad);
+    \draw[ar] (rad) -- node[lb, above]{revisar} (rev);
+    \draw[ar] (rev.north) .. controls +(0.5,0.75) and +(-0.5,0.75) .. node[lb, above]{siguiente etapa} (rev.north);
+    \draw[ar] (rev.20) to[bend left=30] node[lb, above]{pedir} (aj.160);
+    \draw[ar] (aj.200) to[bend left=30] node[lb, below, pos=0.3]{reenviar} (rev.340);
+    \draw[ar] (rev) -- node[lb, left, pos=0.65]{aprobar} (apr);
+    \draw[ar] (rev) -- node[lb, right, pos=0.65]{rechazar} (rech);
+    \draw[ar] (apr) -- (fin);
+    \draw[ar] (rech) -- (fin);
+  \end{tikzpicture}
+  \caption{Estados de una solicitud. Desde \emph{Radicada} también se puede aprobar, rechazar o
+  pedir ajustes; al aprobar la última etapa o al rechazar, la solicitud pasa a
+  \emph{Finalizada}.}
+  \label{fig:estados}
+\end{figure}
+
+\subsection{Certificados bilingües verificables}
+Cuando se aprueba un certificado, el sistema genera un PDF por cada idioma pedido (español,
+inglés o ambos) a partir de plantillas editables. Cada certificado lleva un código de
+verificación aleatorio de 12 caracteres, un código QR que apunta a la página pública de
+verificación y una marca de agua de prototipo (Fig.~\ref{fig:certificado}). Como el prototipo
+no se conecta al sistema académico real, los certificados de notas y de contenidos usan una
+historia académica simulada y lo indican en el documento.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\includegraphics[width=0.8\columnwidth,page=1]{figuras/certificado-notas.pdf}}
+  \caption{Certificado de notas generado por el prototipo, con código de verificación, QR y
+  marca de agua. Los datos son ficticios.}
+  \label{fig:certificado}
+\end{figure}
+
+\subsection{Arquitectura}
+La aplicación usa Django~5.2 (Python~3.12) con el patrón modelo--plantilla--vista \cite{django},
+plantillas con HTMX para actualizar partes de la página sin recargarla y Tailwind CSS. Se
+organiza en módulos de cuentas y roles, catálogo, solicitudes, notificaciones, certificados,
+indicadores y almacenamiento de archivos (Fig.~\ref{fig:arquitectura}). Los PDF se generan con
+WeasyPrint \cite{weasyprint} y los códigos QR siguen la norma ISO/IEC 18004 \cite{qr}. Los
+textos de la interfaz se traducen con el sistema de internacionalización de Django, y el
+prototipo está desplegado en Render (contenedor Docker) con PostgreSQL en Neon, donde también
+se guardan los archivos para que no se pierdan cuando el servicio se reinicia.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize,
+      box/.style={draw=verde, rounded corners=2pt, fill=white, align=center,
+                  minimum height=6mm, inner sep=3pt},
+      ar/.style={-{Stealth[length=1.5mm]}, draw=gris}]
+    \node[box, minimum width=0.92\columnwidth, fill=verdeclaro] (nav)
+      {Navegador: estudiante \textbullet{} funcionario \textbullet{} administrador};
+    \node[box, below=4mm of nav, minimum width=0.92\columnwidth] (vistas)
+      {Vistas y plantillas Django + HTMX (catálogo, radicación, bandeja, seguimiento)};
+    \node[box, below=4mm of vistas, minimum width=0.92\columnwidth, draw=rojo]
+      (serv) {Servicio de transiciones (máquina de estados, permisos, historial)};
+    \node[box, below left=4mm and -27mm of serv, minimum width=26mm] (notif)
+      {Notificaciones\\(app y correo)};
+    \node[box, below=4mm of serv, minimum width=26mm] (cert)
+      {Certificados\\WeasyPrint + QR};
+    \node[box, below right=4mm and -27mm of serv, minimum width=26mm] (met)
+      {Indicadores\\y plazos};
+    \node[box, below=4mm of cert, minimum width=0.92\columnwidth, fill=verdeclaro] (db)
+      {PostgreSQL (Neon): datos, historial de eventos y archivos};
+    \node[draw=gris, dashed, rounded corners=4pt, fit=(vistas)(notif)(met)(db),
+      inner sep=4pt, label={[gris,font=\scriptsize,anchor=north east]south east:Desplegado en Render (Docker)}] {};
+    \draw[ar] (nav) -- (vistas);
+    \draw[ar] (vistas) -- (serv);
+    \draw[ar] (serv) -- (notif);
+    \draw[ar] (serv) -- (cert);
+    \draw[ar] (serv) -- (met);
+    \draw[ar] (notif) -- (db);
+    \draw[ar] (cert) -- (db);
+    \draw[ar] (met) -- (db);
+  \end{tikzpicture}
+  \caption{Arquitectura del prototipo.}
+  \label{fig:arquitectura}
+\end{figure}
+
+\subsection{Interfaz}
+Cada rol tiene su pantalla principal. El funcionario trabaja desde una bandeja que muestra solo
+las solicitudes de su dependencia en la etapa actual, ordenadas de la más antigua a la más
+reciente y con el estado de su plazo (Fig.~\ref{fig:bandeja}). El estudiante sigue cada
+solicitud en una línea de tiempo con las etapas y los comentarios de cada dependencia, y el
+administrador consulta un tablero que señala en rojo las etapas que superan su plazo
+(Fig.~\ref{fig:pantallas}).
+
+\begin{figure}[t]
+  \centering
+  \fbox{\includegraphics[width=0.96\columnwidth]{figuras/bandeja.png}}
+  \caption{Bandeja del funcionario de Coordinación de programa, con alertas de plazo vencido.}
+  \label{fig:bandeja}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \fbox{\includegraphics[width=0.48\textwidth]{figuras/seguimiento.png}}\hfill
+  \fbox{\includegraphics[width=0.48\textwidth]{figuras/indicadores.png}}
+  \caption{Pantallas del prototipo. Izquierda: seguimiento de una homologación aprobada, con
+  las tres etapas completadas, la línea de tiempo y los comentarios de cada dependencia.
+  Derecha: tablero de indicadores con solicitudes por estado, tiempos promedio por trámite y
+  por etapa, cuellos de botella y alertas de plazo.}
+  \label{fig:pantallas}
+\end{figure*}
+
+% ======================================================================================
+\section{Justificación}\label{sec:justificacion}
+% ======================================================================================
+La solución es importante por cuatro razones. \textbf{Para el estudiante}, reduce
+desplazamientos y documentos devueltos por incompletos, le da visibilidad sobre el estado de
+su solicitud y le evita pagar traducciones oficiales de sus certificados. \textbf{Para las
+dependencias}, convierte una cadena de aprobaciones manuales en una bandeja ordenada por
+antigüedad, con plazos y alertas de vencimiento. \textbf{Para la gestión universitaria}, el
+historial de eventos permite medir con datos dónde se demoran los trámites y priorizar mejoras
+según la lógica de mejora continua de BPM \cite{dumas}. \textbf{Para el cumplimiento
+normativo}, el prototipo muestra un camino concreto hacia la digitalización y automatización
+de trámites que exigen la Ley 2052 de 2020 y el Decreto 088 de 2022 \cite{ley2052,decreto088}.
+
+% ======================================================================================
+\section{Objetivos}
+% ======================================================================================
+\subsection{Objetivo general}
+Desarrollar un prototipo de plataforma web que permita radicar, rastrear y resolver en línea
+los trámites académicos de pregrado de homologación, cancelación, certificados y reingreso,
+con certificados bilingües verificables, para reducir los tiempos, el papeleo y los costos de
+traducción.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+  \item Diagnosticar las causas del problema y modelar los procesos de los cuatro trámites
+  mediante un diagrama de Ishikawa, un mapa conceptual y diagramas de flujo.
+  \item Implementar la radicación en línea con validación de requisitos, de documentos
+  obligatorios y del tipo y tamaño de los archivos.
+  \item Implementar un flujo de revisión por etapas configurable, con historial, notificaciones
+  y plazos por dependencia.
+  \item Generar certificados en español e inglés con código de verificación, código QR y una
+  página pública de verificación.
+  \item Construir un tablero que mida los tiempos por trámite y por etapa e identifique cuellos
+  de botella.
+  \item Validar el prototipo con pruebas automatizadas y con una prueba de usabilidad con
+  estudiantes y funcionarios.
+\end{enumerate}
+
+% ======================================================================================
+\section{Marco teórico}
+% ======================================================================================
+\subsection{Gestión por procesos (BPM)}
+BPM es el conjunto de métodos y herramientas para descubrir, analizar, rediseñar, ejecutar y
+monitorear procesos de negocio \cite{dumas}. Su ciclo de vida parte de identificar el proceso,
+modelarlo tal como es, analizar sus problemas, rediseñarlo, implementarlo y monitorearlo. En
+Trámite Claro, cada trámite es un proceso con etapas, una dependencia responsable y un plazo
+por etapa, y el historial de eventos permite la fase de monitoreo. La notación BPMN 2.0
+\cite{bpmn} y los diagramas de flujo son las herramientas usadas para modelarlo.
+
+\subsection{Diagrama de causa-efecto y mapa conceptual}
+El diagrama de Ishikawa organiza las causas que contribuyen a un efecto o problema
+\cite{ishikawa}; en este trabajo sirvió para pasar de los síntomas (trámites lentos) a causas
+atacables con software. El mapa conceptual, propuesto por Novak, representa conceptos unidos
+por frases de enlace que forman proposiciones \cite{novak}; aquí relaciona los trámites, el
+problema y la solución.
+
+\subsection{Gobierno digital y racionalización de trámites}
+La Ley 2052 de 2020 establece disposiciones transversales para la racionalización de
+trámites: los trámites nuevos deben poder realizarse totalmente en línea, las entidades deben
+automatizar y digitalizar su gestión interna e identificar las cadenas de trámites para
+simplificarlas \cite{ley2052}. El Decreto 088 de 2022 reglamenta sus artículos 3, 5 y 6
+\cite{decreto088}, y el Decreto 767 de 2022 fija los lineamientos de la Política de Gobierno
+Digital \cite{decreto767}. Como el prototipo maneja datos personales, se tiene en cuenta la Ley
+1581 de 2012 de protección de datos \cite{ley1581}; por eso solo usa datos ficticios.
+
+\subsection{Credenciales digitales verificables}
+Una credencial verificable permite que un tercero compruebe su autenticidad sin acudir a la
+entidad emisora \cite{blockcerts,edc}. El código QR, normalizado en ISO/IEC 18004 \cite{qr},
+facilita llevar al verificador a la página de validación desde un teléfono.
+
+\subsection{Desarrollo iterativo e incremental y usabilidad}
+En el desarrollo iterativo e incremental el sistema se construye en incrementos que agregan
+funcionalidad y se validan uno a uno \cite{sommerville}. La usabilidad se medirá con la
+escala SUS (\emph{System Usability Scale}), un cuestionario de diez ítems que produce un
+puntaje de 0 a 100 \cite{brooke}.
+
+% ======================================================================================
+\section{Metodología}
+% ======================================================================================
+El trabajo emplea un \textbf{enfoque mixto}. La parte \emph{cualitativa} comprende el
+diagnóstico del problema y el modelado de procesos; la parte \emph{cuantitativa}, la medición
+de tiempos a partir del historial, los resultados de las pruebas automatizadas y el puntaje de
+usabilidad.
+
+\textbf{Técnicas e instrumentos.} Revisión documental de la normativa y de los requisitos de
+cada trámite; diagrama de Ishikawa; mapa conceptual; diagramas de flujo; pruebas automatizadas
+con \texttt{pytest} (79 pruebas en la versión actual, que cubren la lógica del flujo, los
+permisos por rol, la validación de archivos, los certificados y los indicadores); tablero de
+indicadores; y cuestionario SUS aplicado a estudiantes y funcionarios en escenarios guiados con
+los usuarios de demostración.
+
+\textbf{Fases.} El desarrollo se ejecuta en siete fases incrementales, cada una con pruebas
+pasando antes de avanzar: (1) base del proyecto, roles y datos de demostración; (2) catálogo
+y radicación; (3) flujo por etapas y seguimiento; (4) notificaciones; (5) certificados
+bilingües; (6) indicadores y plazos; y (7) pulido, interfaz en inglés y despliegue.
+
+\subsection{Cronograma de actividades}
+La Tabla~\ref{tab:cronograma} distribuye las actividades en un semestre de 16 semanas.
+
+\begin{table*}[t]
+  \centering
+  \caption{Cronograma de actividades (semanas del semestre)}
+  \label{tab:cronograma}
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \renewcommand{\arraystretch}{1.12}
+  \newcommand{\x}{\cellcolor{verde!70}}
+  \begin{tabular}{@{}l*{16}{c}@{}}
+    \toprule
+    \textbf{Actividad} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 \\
+    \midrule
+    Diagnóstico: Ishikawa, mapa conceptual, revisión normativa
+      & \x & \x &  &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    Modelado de procesos y requisitos
+      &  &  & \x &  &  &  &  &  &  &  &  &  &  &  &  &  \\
+    Fase 1: base, roles y datos de demostración
+      &  &  &  & \x &  &  &  &  &  &  &  &  &  &  &  &  \\
+    Fase 2: catálogo y radicación
+      &  &  &  &  & \x & \x &  &  &  &  &  &  &  &  &  &  \\
+    Fase 3: flujo por etapas y seguimiento
+      &  &  &  &  &  &  & \x & \x &  &  &  &  &  &  &  &  \\
+    Fase 4: notificaciones
+      &  &  &  &  &  &  &  &  & \x &  &  &  &  &  &  &  \\
+    Fase 5: certificados bilingües y verificación
+      &  &  &  &  &  &  &  &  &  & \x & \x &  &  &  &  &  \\
+    Fase 6: indicadores y plazos
+      &  &  &  &  &  &  &  &  &  &  &  & \x &  &  &  &  \\
+    Fase 7: pulido, inglés y despliegue
+      &  &  &  &  &  &  &  &  &  &  &  &  & \x &  &  &  \\
+    Prueba de usabilidad (SUS) y ajustes
+      &  &  &  &  &  &  &  &  &  &  &  &  &  & \x & \x &  \\
+    Informe final y exposición
+      &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \x & \x \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\subsection{Presupuesto}
+La Tabla~\ref{tab:presupuesto} estima los recursos. El software es libre y el despliegue usa
+planes gratuitos, de modo que el costo principal es el tiempo de la autora, valorado con una
+tarifa de referencia. Los valores son estimaciones, no cotizaciones.
+
+\begin{table}[t]
+  \centering
+  \caption{Presupuesto estimado (pesos colombianos)}
+  \label{tab:presupuesto}
+  \footnotesize
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+    \toprule
+    \textbf{Rubro} & \textbf{Valor} \\
+    \midrule
+    \textit{Personal:} 1 autora $\times$ 12 h/semana $\times$ 16 semanas = 192 h, a una
+    tarifa de referencia de \$20.000/h & \$3.840.000 \\
+    \textit{Equipos:} uso de un computador portátil propio (depreciación estimada del
+    periodo) & \$150.000 \\
+    \textit{Materiales e insumos:} conexión a internet, 4 meses (proporción de uso)
+    & \$120.000 \\
+    \textit{Software:} Python, Django, PostgreSQL, WeasyPrint y librerías de código abierto
+    & \$0 \\
+    \textit{Infraestructura:} Render (plan gratuito) y Neon (plan gratuito) & \$0 \\
+    \midrule
+    \textbf{Total estimado} & \textbf{\$4.110.000} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ======================================================================================
+\section{Resultados esperados}
+% ======================================================================================
+\begin{enumerate}
+  \item Un prototipo funcional, desplegado en la nube, que cubra de punta a punta los cuatro
+  trámites, con tres dependencias, siete estados y los roles de estudiante, funcionario y
+  administrador. A la fecha, el prototipo implementa las siete fases y supera sus 79 pruebas
+  automatizadas.
+  \item Trazabilidad completa: el 100\,\% de los cambios de estado queda registrado en el
+  historial con su actor, etapa, comentario y fecha.
+  \item Certificados en español e inglés, verificables públicamente mediante código y QR, que
+  eliminan en el prototipo la necesidad de una traducción oficial.
+  \item Indicadores de tiempo por trámite y por etapa que permitan identificar cuellos de
+  botella; con los datos de demostración, el tablero ya señala la etapa del Comité de carrera
+  como la que supera su plazo.
+  \item Un puntaje SUS superior a 68, valor que suele tomarse como el promedio de referencia
+  \cite{sauro}, en la prueba con usuarios.
+  \item Una base documentada (código, modelo de datos y procesos) que la universidad podría
+  evaluar para un piloto con su sistema académico real, sujeto a sus políticas de seguridad y
+  de protección de datos.
+\end{enumerate}
+
+% ======================================================================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1pt}
+
+\bibitem{ishikawa}
+K. Ishikawa, \emph{Guide to Quality Control}, 2nd ed. Tokyo, Japan: Asian Productivity
+Organization, 1982.
+
+\bibitem{ley2052}
+Congreso de la República de Colombia, ``Ley 2052 de 2020, por medio de la cual se establecen
+disposiciones transversales a la rama ejecutiva del nivel nacional y territorial y a los
+particulares que cumplan funciones públicas y/o administrativas, en relación con la
+racionalización de trámites,'' \emph{Diario Oficial} no. 51.417, 25 ago. 2020. [En línea].
+Disponible: \url{https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=140250}
+
+\bibitem{decreto088}
+Ministerio de Tecnologías de la Información y las Comunicaciones, ``Decreto 088 de 2022, por el
+cual se reglamentan los artículos 3, 5 y 6 de la Ley 2052 de 2020,'' \emph{Diario Oficial} no.
+51.927, 24 ene. 2022. [En línea]. Disponible:
+\url{https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=175866}
+
+\bibitem{onu2024}
+United Nations, Department of Economic and Social Affairs, \emph{United Nations E-Government
+Survey 2024: Accelerating Digital Transformation for Sustainable Development}. New York, NY,
+USA: United Nations, 2024.
+
+\bibitem{decreto767}
+Ministerio de Tecnologías de la Información y las Comunicaciones, ``Decreto 767 de 2022, por el
+cual se establecen los lineamientos generales de la Política de Gobierno Digital,'' 16 may.
+2022. [En línea]. Disponible:
+\url{https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=186766}
+
+\bibitem{blockcerts}
+Blockcerts, ``Blockcerts: The open standard for blockchain credentials,'' MIT Media Lab y
+Learning Machine, 2016. [En línea]. Disponible: \url{https://www.blockcerts.org}
+
+\bibitem{edc}
+European Commission, ``European Digital Credentials for Learning,'' Europass. [En línea].
+Disponible: \url{https://europass.europa.eu/en/european-digital-credentials-learning}
+
+\bibitem{dumas}
+M. Dumas, M. La Rosa, J. Mendling y H. A. Reijers, \emph{Fundamentals of Business Process
+Management}, 2nd ed. Berlin, Germany: Springer, 2018.
+
+\bibitem{bpmn}
+Object Management Group, \emph{Business Process Model and Notation (BPMN), Version 2.0},
+OMG Standard formal/2011-01-03, 2011.
+
+\bibitem{django}
+Django Software Foundation, ``Django documentation, version 5.2.'' [En línea]. Disponible:
+\url{https://docs.djangoproject.com/en/5.2/}
+
+\bibitem{weasyprint}
+CourtBouillon, ``WeasyPrint documentation.'' [En línea]. Disponible:
+\url{https://doc.courtbouillon.org/weasyprint/}
+
+\bibitem{qr}
+\emph{Information technology---Automatic identification and data capture
+techniques---QR Code bar code symbology specification}, ISO/IEC 18004:2015, 2015.
+
+\bibitem{novak}
+J. D. Novak y A. J. Cañas, ``The theory underlying concept maps and how to construct and use
+them,'' Florida Institute for Human and Machine Cognition, Pensacola, FL, USA, Tech. Rep. IHMC
+CmapTools 2006-01 Rev 01-2008, 2008.
+
+\bibitem{ley1581}
+Congreso de la República de Colombia, ``Ley 1581 de 2012, por la cual se dictan disposiciones
+generales para la protección de datos personales,'' 17 oct. 2012.
+
+\bibitem{sommerville}
+I. Sommerville, \emph{Software Engineering}, 10th ed. Boston, MA, USA: Pearson, 2016.
+
+\bibitem{brooke}
+J. Brooke, ``SUS: A `quick and dirty' usability scale,'' en \emph{Usability Evaluation in
+Industry}, P. W. Jordan, B. Thomas, B. A. Weerdmeester y I. L. McClelland, Eds. London, U.K.:
+Taylor \& Francis, 1996, pp. 189--194.
+
+\bibitem{sauro}
+J. Sauro, \emph{A Practical Guide to the System Usability Scale: Background, Benchmarks \&
+Best Practices}. Denver, CO, USA: Measuring Usability LLC, 2011.
+
+\end{thebibliography}
+
+\end{document}
