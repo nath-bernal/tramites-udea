@@ -138,6 +138,9 @@ def request_detail(request, pk):
         "steps": _stage_steps(req),
         "documents": req.documents.select_related("required_document"),
         "certificates": req.certificates.all() if req.status == Status.FINALIZED else [],
+        "rejection": req.events.filter(to_status=Status.REJECTED)
+        .select_related("stage__department")
+        .last(),
         "can_review": services.can_review(request.user, req),
         "review_form": ReviewForm(),
     }

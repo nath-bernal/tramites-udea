@@ -1,5 +1,7 @@
-from django.db.models import Q
+from django.db.models import Min, Q
 from django.shortcuts import get_object_or_404, render
+
+from apps.accounts.models import Department
 
 from .models import ProcedureType
 
@@ -33,5 +35,20 @@ def procedure_detail(request, code):
             "procedure": procedure,
             "stages": procedure.ordered_stages(),
             "documents": procedure.documents.all(),
+        },
+    )
+
+
+def about(request):
+    """Página que explica el problema, la solución, el proceso y el marco normativo."""
+    return render(
+        request,
+        "catalog/about.html",
+        {
+            "procedures": ProcedureType.objects.filter(is_active=True),
+            # En el orden en que intervienen en los procesos.
+            "departments": Department.objects.filter(stages__procedure__is_active=True)
+            .annotate(first_order=Min("stages__order"))
+            .order_by("first_order", "name"),
         },
     )

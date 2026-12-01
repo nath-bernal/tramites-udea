@@ -127,6 +127,7 @@
       {% if user.is_authenticated %}
         {% url 'notifications:list' as u %}<a class="nav-link {% if path == u %}is-active{% endif %}" href="{{ u }}">{% translate "Notificaciones" %}</a>
       {% endif %}
+      {% url 'about' as u %}<a class="nav-link {% if path == u %}is-active{% endif %}" href="{{ u }}">{% translate "Acerca de" %}</a>
       {% if user.is_admin_role %}
         <a class="nav-link" href="{% url 'admin:index' %}">{% translate "Administración" %}</a>
       {% endif %}
@@ -162,7 +163,7 @@
         </ul>
       </div>
       <div>
-        <p class="text-white font-bold mb-3">{% translate "Sobre el prototipo" %}</p>
+        <p class="text-white font-bold mb-3"><a class="hover:underline" href="{% url 'about' %}">{% translate "Sobre el prototipo" %}</a></p>
         <ul class="space-y-2">
           <li>{% translate "Proyecto de curso de Ingeniería de Sistemas." %}</li>
           <li>{% translate "No es un sistema oficial de la universidad." %}</li>

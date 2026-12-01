@@ -35,11 +35,13 @@
   <section class="bg-white border border-slate-200 border-t-4 border-t-brand-600 rounded-md p-5 shadow-sm">
     <h2 class="font-semibold mb-3">{% translate "Paso a paso" %}</h2>
     <ol class="space-y-3 text-sm">
-      <li class="flex gap-2"><span class="font-bold text-brand-600">1.</span> {% translate "Radicas en línea con tus documentos." %}</li>
+      <li class="flex gap-2"><span class="font-bold text-brand-600">1.</span> {% translate "Radicas en línea con tus documentos. Si falta alguno obligatorio, el sistema te lo señala antes de radicar." %}</li>
       {% for stage in stages %}
       <li class="flex gap-2"><span class="font-bold text-brand-600">{{ forloop.counter|add:1 }}.</span>
         <span>{% blocktranslate with dept=stage.department.display_name days=stage.deadline_days %}Revisión de {{ dept }} (plazo: {{ days }} días hábiles){% endblocktranslate %}</span></li>
       {% endfor %}
+      <li class="flex gap-2 text-slate-600"><span class="material-symbols-outlined text-lg text-amber-600" aria-hidden="true">alt_route</span>
+        <span>{% translate "En cada etapa la dependencia aprueba, te pide ajustes (corriges y reenvías a la misma etapa) o rechaza indicando el motivo." %}</span></li>
       <li class="flex gap-2"><span class="font-bold text-brand-600">✓</span> {% if procedure.issues_certificate %}{% translate "Descargas tu certificado en PDF (español y/o inglés)." %}{% else %}{% translate "Recibes la respuesta en la app y por correo." %}{% endif %}</li>
     </ol>
     <p class="text-xs text-slate-500 mt-4">{% blocktranslate with days=procedure.estimated_days %}Tiempo estimado: {{ days }} días hábiles.{% endblocktranslate %}</p>

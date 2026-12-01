@@ -22,6 +22,17 @@
 </div>
 {% endif %}
 
+{% if req.status == "FINALIZED" and rejection %}
+<div class="bg-rose-50 border-l-4 border-rose-500 rounded p-4 mb-6">
+  <p class="font-semibold text-rose-900">{% blocktranslate with dept=rejection.stage.department.display_name %}Solicitud rechazada por {{ dept }}{% endblocktranslate %}</p>
+  <p class="text-rose-900 mt-1"><span class="font-medium">{% translate "Motivo:" %}</span> {{ rejection.comment }}</p>
+</div>
+{% elif req.status == "FINALIZED" and req.outcome == "APPROVED" %}
+<div class="bg-brand-50 border-l-4 border-brand-600 rounded p-4 mb-6">
+  <p class="font-semibold text-brand-800">{% if req.procedure.issues_certificate %}{% translate "Solicitud aprobada. Tus certificados están listos para descargar." %}{% else %}{% translate "Solicitud aprobada y registrada. Queda en tu historial." %}{% endif %}</p>
+</div>
+{% endif %}
+
 {% if steps %}
 <ol class="flex flex-wrap gap-2 mb-8" aria-label="{% translate 'Etapas del trámite' %}">
   {% for step in steps %}
@@ -70,7 +81,7 @@
           {{ review_form.comment }}
         </div>
         <div class="flex flex-wrap gap-2">
-          <button name="action" value="approve" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded px-4 py-2 text-sm font-medium">{% if req.current_stage.next_stage %}{% translate "Aprobar etapa" %}{% else %}{% translate "Aprobar y finalizar" %}{% endif %}</button>
+          <button name="action" value="approve" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded px-4 py-2 text-sm font-medium">{% if req.current_stage.next_stage %}{% translate "Aprobar y pasar a la siguiente dependencia" %}{% elif req.procedure.issues_certificate %}{% translate "Aprobar y emitir certificados" %}{% else %}{% translate "Aprobar y registrar" %}{% endif %}</button>
           <button name="action" value="changes" class="bg-amber-500 hover:bg-amber-600 text-white rounded px-4 py-2 text-sm font-medium">{% translate "Pedir ajustes" %}</button>
           <button name="action" value="reject" class="bg-rose-600 hover:bg-rose-700 text-white rounded px-4 py-2 text-sm font-medium" onclick="return confirm('{% translate "¿Rechazar la solicitud? Esta acción la finaliza." %}')">{% translate "Rechazar" %}</button>
         </div>

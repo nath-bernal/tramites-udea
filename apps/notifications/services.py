@@ -68,8 +68,13 @@ def notify_event(event):
                         )
                         % params
                     )
-                return _("Tu solicitud %(number)s fue aprobada.") % params
-            return _("Tu solicitud %(number)s fue rechazada.") % params
+                return (
+                    _("Tu solicitud %(number)s fue aprobada y quedó registrada en tu historial.")
+                    % params
+                )
+            rejection = req.events.filter(to_status=Status.REJECTED).last()
+            params["reason"] = rejection.comment if rejection else ""
+            return _("Tu solicitud %(number)s fue rechazada. Motivo: %(reason)s") % params
         return None
 
     if to_status in (Status.SUBMITTED, Status.IN_REVIEW, Status.NEEDS_CHANGES, Status.FINALIZED):

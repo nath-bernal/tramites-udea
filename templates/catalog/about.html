@@ -1,0 +1,77 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Acerca de Trámite Claro" %}{% endblock %}
+{% block content %}
+<section class="bg-brand-600 text-white rounded-md px-6 py-8 mb-8 shadow">
+  <h1 class="text-3xl font-bold">{% translate "Acerca de Trámite Claro" %}</h1>
+  <p class="mt-2 text-brand-50 max-w-3xl">{% translate "Los trámites académicos del pregrado son lentos, tienen mucho papeleo y sus documentos oficiales solo se expiden en español. Trámite Claro los lleva a una plataforma web, gestionada por procesos." %}</p>
+</section>
+
+{# Mapa conceptual: trámites · problema · solución #}
+<div class="grid lg:grid-cols-3 gap-6 mb-10">
+  <section class="bg-white border border-slate-200 border-t-4 border-t-sky-700 rounded-md p-6 shadow-sm">
+    <p class="text-xs font-bold uppercase tracking-wider text-sky-700">{% translate "Los trámites" %}</p>
+    <h2 class="font-bold text-lg mt-1">{% for p in procedures %}{{ p.display_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</h2>
+    <p class="text-sm text-slate-500 italic mt-4">{% translate "pasan por" %}</p>
+    <ul class="mt-1 space-y-1 text-sm">{% for d in departments %}<li class="flex gap-2"><span class="material-symbols-outlined text-base text-sky-700" aria-hidden="true">apartment</span>{{ d.display_name }}</li>{% endfor %}</ul>
+    <p class="text-sm text-slate-500 italic mt-4">{% translate "involucran a" %}</p>
+    <ul class="mt-1 space-y-1 text-sm">
+      <li class="flex gap-2"><span class="material-symbols-outlined text-base text-sky-700" aria-hidden="true">school</span>{% translate "Estudiantes que los solicitan" %}</li>
+      <li class="flex gap-2"><span class="material-symbols-outlined text-base text-sky-700" aria-hidden="true">badge</span>{% translate "Funcionarios y administradores" %}</li>
+    </ul>
+  </section>
+
+  <section class="bg-white border border-slate-200 border-t-4 border-t-rose-700 rounded-md p-6 shadow-sm">
+    <p class="text-xs font-bold uppercase tracking-wider text-rose-700">{% translate "El problema" %}</p>
+    <h2 class="font-bold text-lg mt-1">{% translate "Trámites lentos, con papeleo y documentos solo en español" %}</h2>
+    <p class="text-sm text-slate-500 italic mt-4">{% translate "se origina en" %}</p>
+    <ul class="mt-1 space-y-2 text-sm">
+      <li>{% translate "Aprobaciones manuales en cadena" %}</li>
+      <li>{% translate "Falta de seguimiento en línea" %}</li>
+      <li>{% translate "Documentos oficiales solo en español, que obligan a pagar una traducción oficial costosa y retrasan becas, intercambios y dobles titulaciones" %}</li>
+    </ul>
+  </section>
+
+  <section class="bg-white border border-slate-200 border-t-4 border-t-brand-600 rounded-md p-6 shadow-sm">
+    <p class="text-xs font-bold uppercase tracking-wider text-brand-600">{% translate "La solución" %}</p>
+    <h2 class="font-bold text-lg mt-1">{% translate "Trámite Claro: plataforma web de trámites" %}</h2>
+    <p class="text-sm text-slate-500 italic mt-4">{% translate "permite" %}</p>
+    <ul class="mt-1 space-y-3 text-sm">
+      <li><a class="font-semibold text-brand-600 hover:underline" href="{% url 'catalog:list' %}">{% translate "Radicar solicitudes en línea" %}</a>
+        <span class="block text-xs text-amber-700 italic">{% translate "automatiza las aprobaciones manuales en cadena" %}</span></li>
+      <li><span class="font-semibold text-brand-600">{% translate "Seguir el estado de cada solicitud" %}</span>
+        <span class="block text-xs text-amber-700 italic">{% translate "resuelve la falta de seguimiento en línea" %}</span></li>
+      <li><a class="font-semibold text-brand-600 hover:underline" href="{% url 'certificates:verify' %}">{% translate "Emitir certificados bilingües con QR" %}</a>
+        <span class="block text-xs text-amber-700 italic">{% translate "elimina la traducción oficial costosa" %}</span></li>
+      <li><span class="font-semibold text-brand-600">{% translate "Medir tiempos por trámite y etapa" %}</span></li>
+    </ul>
+  </section>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <section class="bg-white border border-slate-200 rounded-md p-6 shadow-sm">
+    <h2 class="font-bold text-xl mb-1">{% translate "Gestión por procesos (BPM)" %}</h2>
+    <p class="text-sm text-slate-600 mb-4">{% translate "Cada trámite es un proceso con etapas, una dependencia responsable y un plazo por etapa, todo configurable sin cambiar el código. Cada paso queda en el historial, que alimenta el seguimiento y los indicadores." %}</p>
+    <ol class="space-y-3 text-sm">
+      <li class="flex gap-3"><span class="font-bold text-brand-600">1</span><span>{% translate "El estudiante inicia sesión, selecciona el trámite y revisa los requisitos." %}</span></li>
+      <li class="flex gap-3"><span class="font-bold text-brand-600">2</span><span>{% translate "Diligencia el formulario y adjunta los documentos. Si falta alguno obligatorio, el sistema lo señala y no deja radicar." %}</span></li>
+      <li class="flex gap-3"><span class="font-bold text-brand-600">3</span><span>{% translate "Se genera el radicado y se notifica al estudiante." %}</span></li>
+      <li class="flex gap-3"><span class="font-bold text-brand-600">4</span><span>{% translate "El funcionario de la etapa actual revisa la solicitud:" %}
+        <ul class="mt-1 ml-1 space-y-1 text-slate-600">
+          <li>✓ {% translate "Aprueba: pasa a la siguiente dependencia o, si es la última, se registra." %}</li>
+          <li>↺ {% translate "Pide ajustes: el estudiante corrige y la reenvía a la misma etapa." %}</li>
+          <li>✗ {% translate "Rechaza: se notifica el rechazo con su motivo." %}</li>
+        </ul></span></li>
+      <li class="flex gap-3"><span class="font-bold text-brand-600">5</span><span>{% translate "Se notifica la aprobación y queda en el historial; si es un certificado, se emite en PDF en español y/o inglés con código QR." %}</span></li>
+    </ol>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-md p-6 shadow-sm">
+    <h2 class="font-bold text-xl mb-4">{% translate "Marco normativo" %}</h2>
+    <h3 class="font-semibold">{% translate "Ley 2052 de 2020" %}</h3>
+    <p class="text-sm text-slate-600 mb-4">{% translate "Establece disposiciones para la racionalización de trámites. Pide que los trámites nuevos se puedan realizar totalmente en línea, que las entidades automaticen y digitalicen su gestión interna y que identifiquen las cadenas de trámites para simplificarlas." %}</p>
+    <h3 class="font-semibold">{% translate "Decreto 088 de 2022" %}</h3>
+    <p class="text-sm text-slate-600 mb-4">{% translate "Reglamenta los artículos 3, 5 y 6 de la Ley 2052 de 2020: fija lineamientos, plazos y condiciones para digitalizar y automatizar trámites y realizarlos en línea." %}</p>
+    <p class="text-xs text-slate-500 bg-slate-50 rounded p-3">{% translate "Trámite Claro es un prototipo académico: se inspira en este marco, pero no certifica su cumplimiento ni es un sistema oficial de la universidad." %}</p>
+  </section>
+</div>
+{% endblock %}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 18:47-0500\n"
+"POT-Creation-Date: 2026-11-30 22:02-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: apps/accounts/admin.py:20 apps/accounts/admin.py:25 templates/base.html:7
-#: templates/base.html:88 templates/base.html:152
+#: templates/base.html:88 templates/base.html:153
 msgid "Trámite Claro"
 msgstr "Trámite Claro"
 
@@ -146,8 +146,12 @@ msgid "emite certificado"
 msgstr "issues certificate"
 
 #: apps/catalog/models.py:27
-msgid "Si está activo, al aprobarse se generan certificados PDF. El formulario debe tener los campos 'certificate_kind' y 'certificate_language'."
-msgstr "If enabled, PDF certificates are generated on approval. The form must include the 'certificate_kind' and 'certificate_language' fields."
+msgid ""
+"Si está activo, al aprobarse se generan certificados PDF. El formulario debe "
+"tener los campos 'certificate_kind' y 'certificate_language'."
+msgstr ""
+"If enabled, PDF certificates are generated on approval. The form must "
+"include the 'certificate_kind' and 'certificate_language' fields."
 
 #: apps/catalog/models.py:31
 msgid "activo"
@@ -232,8 +236,8 @@ msgstr "label"
 msgid "etiqueta en inglés"
 msgstr "label in English"
 
-#: apps/catalog/models.py:142 apps/certificates/models.py:25
-#: apps/certificates/models.py:70
+#: apps/catalog/models.py:142 apps/certificates/models.py:26
+#: apps/certificates/models.py:72
 msgid "tipo"
 msgstr "type"
 
@@ -254,7 +258,7 @@ msgid "campos del formulario"
 msgstr "form fields"
 
 #: apps/certificates/apps.py:8 templates/catalog/_results.html:7
-#: templates/requests/detail.html:83
+#: templates/requests/detail.html:94
 msgid "Certificados"
 msgstr "Certificates"
 
@@ -270,76 +274,80 @@ msgstr "Grades certificate"
 msgid "Certificado de contenidos"
 msgstr "Course content certificate"
 
-#: apps/certificates/models.py:15 config/settings.py:95
+#: apps/certificates/models.py:15 config/settings.py:99
 msgid "Español"
 msgstr "Spanish"
 
-#: apps/certificates/models.py:16 config/settings.py:95
+#: apps/certificates/models.py:16 config/settings.py:99
 msgid "Inglés"
 msgstr "English"
 
-#: apps/certificates/models.py:26 apps/certificates/models.py:71
+#: apps/certificates/models.py:27 apps/certificates/models.py:73
 msgid "idioma"
 msgstr "language"
 
-#: apps/certificates/models.py:27
+#: apps/certificates/models.py:28
 msgid "título"
 msgstr "title"
 
-#: apps/certificates/models.py:29
+#: apps/certificates/models.py:30
 msgid "cuerpo (HTML)"
 msgstr "body (HTML)"
 
-#: apps/certificates/models.py:31
-msgid "Plantilla de Django. Variables: {{ student_name }}, {{ document }}, {{ program }}, {{ number }}, {{ issued_date }}, {{ code }}."
-msgstr "Django template. Variables: {{ student_name }}, {{ document }}, {{ program }}, {{ number }}, {{ issued_date }}, {{ code }}."
+#: apps/certificates/models.py:32
+msgid "Plantilla de Django. Variables: {{ student_name }}, {{ document }}, {{ program }}, {{ number }}, {{ issued_date }}, {{ code }}, {{ total_credits }}, {{ average }} y la lista {{ courses }} (code, name, credits, term, grade, content)."
+msgstr "Django template. Variables: {{ student_name }}, {{ document }}, {{ program }}, {{ number }}, {{ issued_date }}, {{ code }}, {{ total_credits }}, {{ average }} and the list {{ courses }} (code, name, credits, term, grade, content)."
 
-#: apps/certificates/models.py:35
+#: apps/certificates/models.py:37
 msgid "activa"
 msgstr "active"
 
-#: apps/certificates/models.py:38
+#: apps/certificates/models.py:40
 msgid "plantilla de certificado"
 msgstr "certificate template"
 
-#: apps/certificates/models.py:39
+#: apps/certificates/models.py:41
 msgid "plantillas de certificado"
 msgstr "certificate templates"
 
-#: apps/certificates/models.py:68 apps/notifications/models.py:19
+#: apps/certificates/models.py:70 apps/notifications/models.py:19
 #: apps/requests/models.py:64 apps/requests/models.py:129
 #: apps/requests/models.py:158
 msgid "solicitud"
 msgstr "request"
 
-#: apps/certificates/models.py:73
+#: apps/certificates/models.py:75
 msgid "código de verificación"
 msgstr "verification code"
 
-#: apps/certificates/models.py:75
+#: apps/certificates/models.py:77
 msgid "archivo PDF"
 msgstr "PDF file"
 
-#: apps/certificates/models.py:76
+#: apps/certificates/models.py:78
 msgid "emitido el"
 msgstr "issued on"
 
-#: apps/certificates/models.py:79
+#: apps/certificates/models.py:81
 msgid "certificado emitido"
 msgstr "issued certificate"
 
-#: apps/certificates/models.py:80
+#: apps/certificates/models.py:82
 msgid "certificados emitidos"
 msgstr "issued certificates"
 
-#: apps/certificates/services.py:40
+#: apps/certificates/services.py:41
 msgid "La solicitud no indica un tipo e idioma de certificado válidos."
 msgstr "The request does not specify a valid certificate type and language."
 
-#: apps/certificates/services.py:83
+#: apps/certificates/services.py:88
 #, python-format
 msgid "No hay plantilla activa para %(kind)s en %(lang)s."
 msgstr "There is no active template for %(kind)s in %(lang)s."
+
+#: apps/dbfiles/apps.py:8
+msgid "Archivos"
+msgstr "Files"
 
 #: apps/metrics/apps.py:8 templates/base.html:123
 #: templates/metrics/dashboard.html:2
@@ -377,7 +385,7 @@ msgstr "Status"
 msgid "Trámite"
 msgstr "Procedure"
 
-#: apps/metrics/views.py:54 templates/requests/detail.html:30
+#: apps/metrics/views.py:54 templates/requests/detail.html:41
 msgid "Etapa"
 msgstr "Stage"
 
@@ -437,27 +445,30 @@ msgstr "Your request %(number)s requires changes: %(comment)s"
 
 #: apps/notifications/services.py:66
 #, python-format
-msgid "Tu solicitud %(number)s fue aprobada. Ya puedes descargar tus certificados."
-msgstr "Your request %(number)s was approved. You can now download your certificates."
-
-#: apps/notifications/services.py:71
-#, python-format
-msgid "Tu solicitud %(number)s fue aprobada."
-msgstr "Your request %(number)s was approved."
+msgid ""
+"Tu solicitud %(number)s fue aprobada. Ya puedes descargar tus certificados."
+msgstr ""
+"Your request %(number)s was approved. You can now download your certificates."
 
 #: apps/notifications/services.py:72
 #, python-format
-msgid "Tu solicitud %(number)s fue rechazada."
-msgstr "Your request %(number)s was rejected."
+msgid "Tu solicitud %(number)s fue aprobada y quedó registrada en tu historial."
+msgstr "Your request %(number)s was approved and recorded in your history."
 
-#: apps/notifications/services.py:81
+#: apps/notifications/services.py:77
+#, python-format
+msgid "Tu solicitud %(number)s fue rechazada. Motivo: %(reason)s"
+msgstr "Your request %(number)s was rejected. Reason: %(reason)s"
+
+#: apps/notifications/services.py:86
 #, python-format
 msgid "Nueva solicitud %(number)s de %(procedure)s en tu bandeja."
 msgstr "New %(procedure)s request %(number)s in your inbox."
 
-#: apps/notifications/services.py:94
+#: apps/notifications/services.py:99
 #, python-format
-msgid "La solicitud %(number)s superó el plazo de su etapa (vencía el %(due)s)."
+msgid ""
+"La solicitud %(number)s superó el plazo de su etapa (vencía el %(due)s)."
 msgstr "Request %(number)s exceeded its stage deadline (due %(due)s)."
 
 #: apps/requests/apps.py:8
@@ -473,11 +484,11 @@ msgstr "Formats: %(formats)s. 5 MB max."
 msgid "Aprobar"
 msgstr "Approve"
 
-#: apps/requests/forms.py:80 templates/requests/detail.html:74
+#: apps/requests/forms.py:80 templates/requests/detail.html:85
 msgid "Pedir ajustes"
 msgstr "Request changes"
 
-#: apps/requests/forms.py:81 templates/requests/detail.html:75
+#: apps/requests/forms.py:81 templates/requests/detail.html:86
 msgid "Rechazar"
 msgstr "Reject"
 
@@ -692,24 +703,24 @@ msgstr "Changes sent. Your request is back in review."
 msgid "Borrador eliminado."
 msgstr "Draft deleted."
 
-#: apps/requests/views.py:153
+#: apps/requests/views.py:156
 msgid "Acción no válida."
 msgstr "Invalid action."
 
-#: apps/requests/views.py:169
+#: apps/requests/views.py:172
 #, python-format
 msgid "No se pudo generar el PDF del certificado: %(e)s"
 msgstr "Could not generate the certificate PDF: %(e)s"
 
-#: apps/requests/views.py:172
+#: apps/requests/views.py:175
 msgid "Etapa aprobada."
 msgstr "Stage approved."
 
-#: apps/requests/views.py:173
+#: apps/requests/views.py:176
 msgid "Solicitud rechazada."
 msgstr "Request rejected."
 
-#: apps/requests/views.py:174
+#: apps/requests/views.py:177
 msgid "Se pidieron ajustes al estudiante."
 msgstr "Changes were requested from the student."
 
@@ -727,7 +738,8 @@ msgstr "Not found"
 
 #: templates/404.html:5
 msgid "La página que buscas no existe o no tienes acceso a ella."
-msgstr "The page you are looking for does not exist or you do not have access to it."
+msgstr ""
+"The page you are looking for does not exist or you do not have access to it."
 
 #: templates/accounts/login.html:2 templates/accounts/login.html:5
 #: templates/accounts/login.html:12 templates/base.html:76
@@ -774,7 +786,7 @@ msgstr "Skip to content"
 msgid "PROTOTIPO ACADÉMICO – SIN VALIDEZ OFICIAL. Solo datos ficticios."
 msgstr "ACADEMIC PROTOTYPE – NOT OFFICIAL. Fictitious data only."
 
-#: templates/base.html:56 templates/base.html:160
+#: templates/base.html:56 templates/base.html:161
 #: templates/certificates/verify.html:2 templates/certificates/verify.html:5
 msgid "Verificar certificado"
 msgstr "Verify certificate"
@@ -788,7 +800,6 @@ msgid "Reducir texto"
 msgstr "Decrease text size"
 
 #: templates/base.html:59
-#| msgid "Texto corto"
 msgid "Texto normal"
 msgstr "Normal text size"
 
@@ -805,7 +816,6 @@ msgid "Salir"
 msgstr "Sign out"
 
 #: templates/base.html:89
-#| msgid "Radica y sigue tus trámites académicos en línea."
 msgid "Trámites académicos de pregrado en línea"
 msgstr "Online undergraduate academic procedures"
 
@@ -813,7 +823,7 @@ msgstr "Online undergraduate academic procedures"
 msgid "Navegación principal"
 msgstr "Main navigation"
 
-#: templates/base.html:117 templates/base.html:161
+#: templates/base.html:117 templates/base.html:162
 #: templates/requests/my_requests.html:2 templates/requests/my_requests.html:5
 msgid "Mis solicitudes"
 msgstr "My requests"
@@ -822,46 +832,56 @@ msgstr "My requests"
 msgid "Bandeja"
 msgstr "Inbox"
 
-#: templates/base.html:126 templates/base.html:159
+#: templates/base.html:126 templates/base.html:160
 #: templates/catalog/list.html:2 templates/catalog/list.html:5
 msgid "Catálogo de trámites"
 msgstr "Procedure catalog"
 
-#: templates/base.html:131
+#: templates/base.html:130
+msgid "Acerca de"
+msgstr "About"
+
+#: templates/base.html:132
 msgid "Administración"
 msgstr "Administration"
 
-#: templates/base.html:154
-#| msgid "Radica y sigue tus trámites académicos en línea."
-msgid "Radica, rastrea y resuelve tus trámites académicos en línea, con certificados en español e inglés."
-msgstr "Submit, track and resolve your academic procedures online, with certificates in Spanish and English."
+#: templates/base.html:155
+msgid ""
+"Radica, rastrea y resuelve tus trámites académicos en línea, con "
+"certificados en español e inglés."
+msgstr ""
+"Submit, track and resolve your academic procedures online, with certificates "
+"in Spanish and English."
 
-#: templates/base.html:157
+#: templates/base.html:158
 msgid "Servicios en línea"
 msgstr "Online services"
 
-#: templates/base.html:165
+#: templates/base.html:166
 msgid "Sobre el prototipo"
 msgstr "About the prototype"
 
-#: templates/base.html:167
+#: templates/base.html:168
 msgid "Proyecto de curso de Ingeniería de Sistemas."
 msgstr "Systems Engineering course project."
 
-#: templates/base.html:168
+#: templates/base.html:169
 msgid "No es un sistema oficial de la universidad."
 msgstr "Not an official university system."
 
-#: templates/base.html:169
+#: templates/base.html:170
 msgid "Solo datos ficticios (Ley 1581 de 2012)."
 msgstr "Fictitious data only (Colombian Law 1581 of 2012)."
 
-#: templates/base.html:174
-msgid "Trámite Claro · Proyecto de curso de Ingeniería de Sistemas. No es un sistema oficial de la universidad."
-msgstr "Trámite Claro · Systems Engineering course project. Not an official university system."
+#: templates/base.html:175
+msgid ""
+"Trámite Claro · Proyecto de curso de Ingeniería de Sistemas. No es un "
+"sistema oficial de la universidad."
+msgstr ""
+"Trámite Claro · Systems Engineering course project. Not an official "
+"university system."
 
 #: templates/catalog/_results.html:7
-#| msgid "Programa académico"
 msgid "Trámite académico"
 msgstr "Academic procedure"
 
@@ -878,13 +898,168 @@ msgid "~%(days)s días hábiles"
 msgstr "~%(days)s business days"
 
 #: templates/catalog/_results.html:17
-#| msgid "trámite"
 msgid "Ver trámite"
 msgstr "View procedure"
 
 #: templates/catalog/_results.html:24
 msgid "No hay trámites que coincidan con la búsqueda."
 msgstr "No procedures match your search."
+
+#: templates/catalog/about.html:2 templates/catalog/about.html:5
+msgid "Acerca de Trámite Claro"
+msgstr "About Trámite Claro"
+
+#: templates/catalog/about.html:6
+msgid "Los trámites académicos del pregrado son lentos, tienen mucho papeleo y sus documentos oficiales solo se expiden en español. Trámite Claro los lleva a una plataforma web, gestionada por procesos."
+msgstr "Undergraduate academic procedures are slow, paper-heavy, and their official documents are only issued in Spanish. Trámite Claro moves them to a process-managed web platform."
+
+#: templates/catalog/about.html:12
+msgid "Los trámites"
+msgstr "The procedures"
+
+#: templates/catalog/about.html:14
+msgid "pasan por"
+msgstr "go through"
+
+#: templates/catalog/about.html:16
+msgid "involucran a"
+msgstr "involve"
+
+#: templates/catalog/about.html:18
+msgid "Estudiantes que los solicitan"
+msgstr "Students who request them"
+
+#: templates/catalog/about.html:19
+msgid "Funcionarios y administradores"
+msgstr "Staff and administrators"
+
+#: templates/catalog/about.html:24
+msgid "El problema"
+msgstr "The problem"
+
+#: templates/catalog/about.html:25
+msgid "Trámites lentos, con papeleo y documentos solo en español"
+msgstr "Slow, paper-heavy procedures with Spanish-only documents"
+
+#: templates/catalog/about.html:26
+msgid "se origina en"
+msgstr "originates in"
+
+#: templates/catalog/about.html:28
+msgid "Aprobaciones manuales en cadena"
+msgstr "Chained manual approvals"
+
+#: templates/catalog/about.html:29
+msgid "Falta de seguimiento en línea"
+msgstr "No online tracking"
+
+#: templates/catalog/about.html:30
+msgid "Documentos oficiales solo en español, que obligan a pagar una traducción oficial costosa y retrasan becas, intercambios y dobles titulaciones"
+msgstr "Official documents only in Spanish, which force students to pay for costly official translations and delay scholarships, exchanges and dual degrees"
+
+#: templates/catalog/about.html:35
+msgid "La solución"
+msgstr "The solution"
+
+#: templates/catalog/about.html:36
+msgid "Trámite Claro: plataforma web de trámites"
+msgstr "Trámite Claro: a web platform for procedures"
+
+#: templates/catalog/about.html:37
+msgid "permite"
+msgstr "lets you"
+
+#: templates/catalog/about.html:39
+msgid "Radicar solicitudes en línea"
+msgstr "Submit requests online"
+
+#: templates/catalog/about.html:40
+msgid "automatiza las aprobaciones manuales en cadena"
+msgstr "automates chained manual approvals"
+
+#: templates/catalog/about.html:41
+msgid "Seguir el estado de cada solicitud"
+msgstr "Track the status of each request"
+
+#: templates/catalog/about.html:42
+msgid "resuelve la falta de seguimiento en línea"
+msgstr "solves the lack of online tracking"
+
+#: templates/catalog/about.html:43
+msgid "Emitir certificados bilingües con QR"
+msgstr "Issue bilingual certificates with QR"
+
+#: templates/catalog/about.html:44
+msgid "elimina la traducción oficial costosa"
+msgstr "removes the costly official translation"
+
+#: templates/catalog/about.html:45
+msgid "Medir tiempos por trámite y etapa"
+msgstr "Measure times per procedure and stage"
+
+#: templates/catalog/about.html:52
+msgid "Gestión por procesos (BPM)"
+msgstr "Business process management (BPM)"
+
+#: templates/catalog/about.html:53
+msgid "Cada trámite es un proceso con etapas, una dependencia responsable y un plazo por etapa, todo configurable sin cambiar el código. Cada paso queda en el historial, que alimenta el seguimiento y los indicadores."
+msgstr "Each procedure is a process with stages, a responsible office and a deadline per stage, all configurable without changing code. Every step is recorded in the history, which feeds tracking and metrics."
+
+#: templates/catalog/about.html:55
+msgid "El estudiante inicia sesión, selecciona el trámite y revisa los requisitos."
+msgstr "The student signs in, selects the procedure and reviews the requirements."
+
+#: templates/catalog/about.html:56
+msgid "Diligencia el formulario y adjunta los documentos. Si falta alguno obligatorio, el sistema lo señala y no deja radicar."
+msgstr "They fill in the form and attach the documents. If a required one is missing, the system points it out and does not allow submission."
+
+#: templates/catalog/about.html:57
+msgid "Se genera el radicado y se notifica al estudiante."
+msgstr "A filing number is generated and the student is notified."
+
+#: templates/catalog/about.html:58
+msgid "El funcionario de la etapa actual revisa la solicitud:"
+msgstr "The staff member of the current stage reviews the request:"
+
+#: templates/catalog/about.html:60
+msgid "Aprueba: pasa a la siguiente dependencia o, si es la última, se registra."
+msgstr "Approves: it moves to the next office or, if it is the last one, it is recorded."
+
+#: templates/catalog/about.html:61
+msgid "Pide ajustes: el estudiante corrige y la reenvía a la misma etapa."
+msgstr "Requests changes: the student fixes it and resubmits it to the same stage."
+
+#: templates/catalog/about.html:62
+msgid "Rechaza: se notifica el rechazo con su motivo."
+msgstr "Rejects: the rejection is notified with its reason."
+
+#: templates/catalog/about.html:64
+msgid "Se notifica la aprobación y queda en el historial; si es un certificado, se emite en PDF en español y/o inglés con código QR."
+msgstr "The approval is notified and recorded in the history; for certificates, a PDF is issued in Spanish and/or English with a QR code."
+
+#: templates/catalog/about.html:69
+msgid "Marco normativo"
+msgstr "Legal framework"
+
+#: templates/catalog/about.html:70
+msgid "Ley 2052 de 2020"
+msgstr "Law 2052 of 2020"
+
+#: templates/catalog/about.html:71
+msgid "Establece disposiciones para la racionalización de trámites. Pide que los trámites nuevos se puedan realizar totalmente en línea, que las entidades automaticen y digitalicen su gestión interna y que identifiquen las cadenas de trámites para simplificarlas."
+msgstr "Sets provisions for streamlining public procedures. It requires new procedures to be fully available online, entities to automate and digitize their internal management, and procedure chains to be identified and simplified."
+
+#: templates/catalog/about.html:72
+msgid "Decreto 088 de 2022"
+msgstr "Decree 088 of 2022"
+
+#: templates/catalog/about.html:73
+msgid "Reglamenta los artículos 3, 5 y 6 de la Ley 2052 de 2020: fija lineamientos, plazos y condiciones para digitalizar y automatizar trámites y realizarlos en línea."
+msgstr "Regulates articles 3, 5 and 6 of Law 2052 of 2020: it sets guidelines, deadlines and conditions to digitize and automate procedures and carry them out online."
+
+#: templates/catalog/about.html:74
+msgid "Trámite Claro es un prototipo académico: se inspira en este marco, pero no certifica su cumplimiento ni es un sistema oficial de la universidad."
+msgstr "Trámite Claro is an academic prototype: it is inspired by this framework, but does not certify compliance and is not an official university system."
 
 #: templates/catalog/detail.html:11
 msgid "Iniciar trámite"
@@ -902,7 +1077,7 @@ msgstr "Requirements"
 msgid "Sin requisitos adicionales."
 msgstr "No additional requirements."
 
-#: templates/catalog/detail.html:25 templates/requests/detail.html:106
+#: templates/catalog/detail.html:25 templates/requests/detail.html:117
 #: templates/requests/form.html:32
 msgid "Documentos"
 msgstr "Documents"
@@ -920,23 +1095,27 @@ msgid "Paso a paso"
 msgstr "Step by step"
 
 #: templates/catalog/detail.html:38
-msgid "Radicas en línea con tus documentos."
-msgstr "You submit online with your documents."
+msgid "Radicas en línea con tus documentos. Si falta alguno obligatorio, el sistema te lo señala antes de radicar."
+msgstr "You submit online with your documents. If a required one is missing, the system points it out before submitting."
 
 #: templates/catalog/detail.html:41
 #, python-format
 msgid "Revisión de %(dept)s (plazo: %(days)s días hábiles)"
 msgstr "Review by %(dept)s (deadline: %(days)s business days)"
 
-#: templates/catalog/detail.html:43
+#: templates/catalog/detail.html:44
+msgid "En cada etapa la dependencia aprueba, te pide ajustes (corriges y reenvías a la misma etapa) o rechaza indicando el motivo."
+msgstr "At each stage the office approves, asks you for changes (you fix and resubmit to the same stage) or rejects stating the reason."
+
+#: templates/catalog/detail.html:45
 msgid "Descargas tu certificado en PDF (español y/o inglés)."
 msgstr "You download your PDF certificate (Spanish and/or English)."
 
-#: templates/catalog/detail.html:43
+#: templates/catalog/detail.html:45
 msgid "Recibes la respuesta en la app y por correo."
 msgstr "You get the answer in the app and by email."
 
-#: templates/catalog/detail.html:45
+#: templates/catalog/detail.html:47
 #, python-format
 msgid "Tiempo estimado: %(days)s días hábiles."
 msgstr "Estimated time: %(days)s business days."
@@ -1009,8 +1188,12 @@ msgstr "Certificate not found"
 
 #: templates/certificates/verify_result.html:21
 #, python-format
-msgid "No existe ningún certificado con el código <span class=\"font-mono\">%(code)s</span>. Revisa que lo hayas escrito bien."
-msgstr "There is no certificate with code <span class=\"font-mono\">%(code)s</span>. Check that you typed it correctly."
+msgid ""
+"No existe ningún certificado con el código <span class=\"font-"
+"mono\">%(code)s</span>. Revisa que lo hayas escrito bien."
+msgstr ""
+"There is no certificate with code <span class=\"font-mono\">%(code)s</span>. "
+"Check that you typed it correctly."
 
 #: templates/certificates/verify_result.html:24
 msgid "Verificar otro código"
@@ -1053,16 +1236,24 @@ msgid "Estimado"
 msgstr "Estimated"
 
 #: templates/metrics/dashboard.html:38
-msgid "Promedio en días calendario desde la radicación hasta la resolución. Estimado en días hábiles."
-msgstr "Average in calendar days from submission to resolution. Estimate in business days."
+msgid ""
+"Promedio en días calendario desde la radicación hasta la resolución. "
+"Estimado en días hábiles."
+msgstr ""
+"Average in calendar days from submission to resolution. Estimate in business "
+"days."
 
 #: templates/metrics/dashboard.html:42
 msgid "Tiempo promedio por etapa"
 msgstr "Average time per stage"
 
 #: templates/metrics/dashboard.html:55
-msgid "Promedio de días en la etapa / plazo configurado. En rojo, etapas que superan su plazo."
-msgstr "Average days in stage / configured deadline. Stages over their deadline are shown in red."
+msgid ""
+"Promedio de días en la etapa / plazo configurado. En rojo, etapas que "
+"superan su plazo."
+msgstr ""
+"Average days in stage / configured deadline. Stages over their deadline are "
+"shown in red."
 
 #: templates/metrics/dashboard.html:56
 msgid "Aún no hay etapas completadas."
@@ -1155,68 +1346,93 @@ msgstr "The office requested changes to your request."
 msgid "Corregir ahora"
 msgstr "Fix now"
 
-#: templates/requests/detail.html:26
+#: templates/requests/detail.html:27
+#, python-format
+msgid "Solicitud rechazada por %(dept)s"
+msgstr "Request rejected by %(dept)s"
+
+#: templates/requests/detail.html:28
+msgid "Motivo:"
+msgstr "Reason:"
+
+#: templates/requests/detail.html:32
+msgid "Solicitud aprobada. Tus certificados están listos para descargar."
+msgstr "Request approved. Your certificates are ready to download."
+
+#: templates/requests/detail.html:32
+msgid "Solicitud aprobada y registrada. Queda en tu historial."
+msgstr "Request approved and recorded. It stays in your history."
+
+#: templates/requests/detail.html:37
 msgid "Etapas del trámite"
 msgstr "Procedure stages"
 
-#: templates/requests/detail.html:31
+#: templates/requests/detail.html:42
 msgid "completada"
 msgstr "completed"
 
-#: templates/requests/detail.html:31
+#: templates/requests/detail.html:42
 msgid "en curso"
 msgstr "in progress"
 
-#: templates/requests/detail.html:31
+#: templates/requests/detail.html:42
 msgid "rechazada"
 msgstr "rejected"
 
-#: templates/requests/detail.html:31
+#: templates/requests/detail.html:42
 msgid "no aplica"
 msgstr "not applicable"
 
-#: templates/requests/detail.html:31
+#: templates/requests/detail.html:42
 msgid "pendiente"
 msgstr "pending"
 
-#: templates/requests/detail.html:40
+#: templates/requests/detail.html:51
 msgid "Línea de tiempo"
 msgstr "Timeline"
 
-#: templates/requests/detail.html:43
+#: templates/requests/detail.html:54
 #, python-format
-msgid "Ahora en <strong>%(dept)s</strong> · %(days)s días en esta etapa · %(total)s días desde la radicación."
-msgstr "Now at <strong>%(dept)s</strong> · %(days)s days in this stage · %(total)s days since submission."
+msgid ""
+"Ahora en <strong>%(dept)s</strong> · %(days)s días en esta etapa · %(total)s "
+"días desde la radicación."
+msgstr ""
+"Now at <strong>%(dept)s</strong> · %(days)s days in this stage · %(total)s "
+"days since submission."
 
-#: templates/requests/detail.html:58
+#: templates/requests/detail.html:69
 msgid "La solicitud aún no ha sido radicada."
 msgstr "The request has not been submitted yet."
 
-#: templates/requests/detail.html:65
+#: templates/requests/detail.html:76
 msgid "Decisión de la dependencia"
 msgstr "Office decision"
 
-#: templates/requests/detail.html:73
-msgid "Aprobar etapa"
-msgstr "Approve stage"
+#: templates/requests/detail.html:84
+msgid "Aprobar y pasar a la siguiente dependencia"
+msgstr "Approve and send to the next office"
 
-#: templates/requests/detail.html:73
-msgid "Aprobar y finalizar"
-msgstr "Approve and close"
+#: templates/requests/detail.html:84
+msgid "Aprobar y emitir certificados"
+msgstr "Approve and issue certificates"
 
-#: templates/requests/detail.html:75
+#: templates/requests/detail.html:84
+msgid "Aprobar y registrar"
+msgstr "Approve and record"
+
+#: templates/requests/detail.html:86
 msgid "¿Rechazar la solicitud? Esta acción la finaliza."
 msgstr "Reject the request? This will close it."
 
-#: templates/requests/detail.html:96
+#: templates/requests/detail.html:107
 msgid "Datos"
 msgstr "Details"
 
-#: templates/requests/detail.html:101
+#: templates/requests/detail.html:112
 msgid "Radicada el"
 msgstr "Submitted on"
 
-#: templates/requests/detail.html:114
+#: templates/requests/detail.html:125
 msgid "Sin documentos adjuntos."
 msgstr "No attached documents."
 
@@ -1292,7 +1508,8 @@ msgstr "All active requests (administrator view, read-only)."
 
 #: templates/requests/inbox.html:7
 #, python-format
-msgid "Solicitudes en la etapa de %(dept)s, de la más antigua a la más reciente."
+msgid ""
+"Solicitudes en la etapa de %(dept)s, de la más antigua a la más reciente."
 msgstr "Requests at the %(dept)s stage, oldest first."
 
 #: templates/requests/inbox.html:12 templates/requests/inbox.html:18
