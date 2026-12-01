@@ -1,6 +1,7 @@
 % Artículo del trabajo final: Trámite Claro
+% Formato: plantilla IEEE para conferencias (clase IEEEtran).
 % Compilar con: tectonic articulo.tex   (o xelatex articulo.tex dos veces)
-\documentclass[10pt,twocolumn,letterpaper]{article}
+\documentclass[conference]{IEEEtran}
 
 % --- Idioma y tipografía (XeLaTeX) -------------------------------------------------------
 \usepackage{fontspec}
@@ -15,20 +16,33 @@
   UprightFont = *-regular,
   BoldFont = *-bold,
   Scale = 0.95]
-\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+% Rótulos de figura como en IEEE ("Fig. 1"); las tablas quedan "TABLA I".
+\addto\captionsspanish{\renewcommand{\figurename}{Fig.}\renewcommand{\tablename}{TABLA}}
+% El español de babel cambia el formato de los títulos de sección; se restaura el de IEEEtran
+% ("I." en secciones y "A." en subsecciones).
+\makeatletter
+\addto\extrasspanish{\def\@seccntformat#1{\csname the#1dis\endcsname\hskip 0.5em\relax}}
+\makeatother
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
 
-% --- Página y estilo de artículo científico ---------------------------------------------
-\usepackage[letterpaper,top=1.9cm,bottom=2.2cm,left=1.7cm,right=1.7cm,columnsep=0.65cm]{geometry}
-\usepackage{titlesec}
-\usepackage[font=footnotesize,labelfont=bf,labelsep=period]{caption}
+% --- Paquetes compatibles con IEEEtran ------------------------------------------------------
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx,array,multirow}
 \usepackage[table]{xcolor}
-\usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{url}
 \usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
+
+% Hay varias figuras y tablas a doble columna: se permiten hasta dos por página para que no
+% se acumulen al final del documento.
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\dblfloatpagefraction}{0.85}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
 
 \definecolor{verde}{HTML}{026937}
 \definecolor{verdeclaro}{HTML}{E9F5EE}
@@ -36,78 +50,57 @@
 \definecolor{rojo}{HTML}{BE123C}
 \definecolor{ambar}{HTML}{B45309}
 
-\titleformat{\section}{\centering\normalsize\scshape}{\Roman{section}.}{0.5em}{}
-\titlespacing*{\section}{0pt}{1.2ex plus .3ex}{0.8ex}
-\titleformat{\subsection}{\normalsize\itshape}{\Alph{subsection}.}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{0.9ex plus .2ex}{0.4ex}
-\renewcommand{\thesection}{\Roman{section}}
-\renewcommand{\thesubsection}{\Alph{subsection}}
-\setlist{nosep,leftmargin=1.2em}
-\setlength{\parindent}{1em}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\footnotesize\color{gris}Trámite Claro: trámites académicos en línea con certificados bilingües}
-\fancyhead[R]{\footnotesize\color{gris}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-
-
 \begin{document}
 
+\title{Trámite Claro: plataforma web para radicar, rastrear y resolver en línea los trámites
+académicos de pregrado con certificados bilingües}
 
-% ======================================================================================
-% TÍTULO, RESUMEN Y PALABRAS CLAVE (ancho completo)
-% ======================================================================================
-\twocolumn[
-\begin{@twocolumnfalse}
-  \begin{center}
-    {\LARGE\bfseries Trámite Claro: plataforma web para radicar, rastrear y resolver en línea
-    los trámites académicos de pregrado con certificados bilingües\par}
-    \vspace{0.8em}
-    {\normalsize Natalia Bernal Gutiérrez\par}
-    {\small Programa de Ingeniería de Sistemas, Facultad de Ingeniería, Universidad de Antioquia,
-    Medellín, Colombia\par}
-    {\small\ttfamily natalia.bernalg@udea.edu.co\par}
-  \end{center}
-  \vspace{0.4em}
-  \begin{minipage}{\textwidth}
-    \small
-    \noindent\textbf{\textit{Resumen}---}Los trámites académicos del pregrado (homologación,
-    cancelación de cursos o semestre, certificados y reingreso) dependen de formularios en papel,
-    de aprobaciones manuales en cadena entre varias dependencias y de documentos oficiales que
-    solo se expiden en español, lo que obliga al estudiante a pagar traducciones oficiales cuando
-    los necesita para intercambios, dobles titulaciones o becas. Este trabajo presenta Trámite
-    Claro, un prototipo académico de plataforma web que permite radicar las solicitudes en línea
-    con validación de requisitos, seguir su estado en una línea de tiempo, gestionar la revisión
-    por etapas configurables con plazos y notificaciones, emitir certificados en español e inglés
-    con código de verificación y código QR, y medir los tiempos por trámite y por etapa. La
-    metodología es mixta: un diagnóstico cualitativo con diagrama de Ishikawa, mapa conceptual y
-    modelado de procesos (BPM), y un desarrollo iterativo e incremental en siete fases, validado
-    con pruebas automatizadas, indicadores calculados a partir del historial de cada solicitud y
-    una prueba de usabilidad. El prototipo, construido con Django, PostgreSQL y WeasyPrint y
-    desplegado en la nube con datos ficticios, cubre de punta a punta los cuatro trámites y sirve
-    como base para evaluar la digitalización de trámites que promueven la Ley 2052 de 2020 y el
-    Decreto 088 de 2022.
+\author{\IEEEauthorblockN{Natalia Bernal Gutiérrez}
+\IEEEauthorblockA{\textit{Programa de Ingeniería de Sistemas, Facultad de Ingeniería}\\
+\textit{Universidad de Antioquia}\\
+Medellín, Colombia\\
+natalia.bernalg@udea.edu.co}}
 
-    \vspace{0.5em}
-    \noindent\textbf{\textit{Palabras clave}---}trámites académicos, gobierno digital, gestión
-    por procesos (BPM), certificados bilingües, verificación con código QR, Django.
+\maketitle
 
-    \vspace{0.5em}
-    \noindent\textbf{\textit{Abstract}---}Undergraduate academic procedures (credit transfer,
-    course or term withdrawal, certificates and readmission) rely on paper forms, chained manual
-    approvals across several offices and official documents issued only in Spanish. Trámite
-    Claro is an academic prototype of a web platform to submit, track and resolve these
-    procedures online, with configurable review stages, deadlines, notifications, bilingual
-    certificates verifiable through a QR code, and process metrics.
+\begin{abstract}
+Los trámites académicos del pregrado (homologación, cancelación de cursos o semestre,
+certificados y reingreso) dependen de formularios en papel, de aprobaciones manuales en cadena
+entre varias dependencias y de documentos oficiales que solo se expiden en español, lo que
+obliga al estudiante a pagar traducciones oficiales cuando los necesita para intercambios,
+dobles titulaciones o becas. Este trabajo presenta Trámite Claro, un prototipo académico de
+plataforma web que permite radicar las solicitudes en línea con validación de requisitos,
+seguir su estado en una línea de tiempo, gestionar la revisión por etapas configurables con
+plazos y notificaciones, emitir certificados en español e inglés con código de verificación y
+código QR, y medir los tiempos por trámite y por etapa. La metodología es mixta: un diagnóstico
+cualitativo con diagrama de Ishikawa, mapa conceptual y modelado de procesos (BPM), y un
+desarrollo iterativo e incremental en siete fases, validado con pruebas automatizadas,
+indicadores calculados a partir del historial de cada solicitud y una prueba de usabilidad. El
+prototipo, construido con Django, PostgreSQL y WeasyPrint y desplegado en la nube con datos
+ficticios, cubre de punta a punta los cuatro trámites y sirve como base para evaluar la
+digitalización de trámites que promueven la Ley 2052 de 2020 y el Decreto 088 de 2022.
+\end{abstract}
 
-    \vspace{0.5em}
-    \noindent\textbf{\textit{Keywords}---}academic procedures, digital government, business
-    process management, bilingual certificates, QR verification.
-  \end{minipage}
-  \vspace{1.2em}
-\end{@twocolumnfalse}
-]
+\begin{IEEEkeywords}
+trámites académicos, gobierno digital, gestión por procesos (BPM), certificados bilingües,
+verificación con código QR, Django.
+\end{IEEEkeywords}
+
+{\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+Undergraduate academic procedures (credit transfer, course or term withdrawal, certificates
+and readmission) rely on paper forms, chained manual approvals across several offices and
+official documents issued only in Spanish. Trámite Claro is an academic prototype of a web
+platform to submit, track and resolve these procedures online, with configurable review
+stages, deadlines, notifications, bilingual certificates verifiable through a QR code, and
+process metrics.
+\end{abstract}}
+
+{\renewcommand{\IEEEkeywordsname}{Index Terms}
+\begin{IEEEkeywords}
+academic procedures, digital government, business process management, bilingual
+certificates, QR verification.
+\end{IEEEkeywords}}
 
 % ======================================================================================
 \section{Introducción}
@@ -136,18 +129,39 @@ cronograma y presupuesto) y los resultados esperados.
 \section{Descripción del problema}\label{sec:problema}
 % ======================================================================================
 El problema central, identificado con un diagrama de causa-efecto (Ishikawa)
-\cite{ishikawa}, es que \textbf{los trámites académicos del pregrado son lentos, tienen mucho
-papeleo y producen documentos oficiales solo en español}. Sus causas principales son:
+\cite{ishikawa} (Fig.~\ref{fig:ishikawa}), es que \textbf{los trámites académicos del pregrado
+son lentos, tienen mucho papeleo y producen documentos oficiales solo en español}. El
+diagrama agrupa sus causas en seis categorías:
 
 \begin{itemize}
-  \item Formularios en papel o PDF y ausencia de firma electrónica.
-  \item Aprobaciones manuales en cadena entre varias dependencias.
-  \item Requisitos poco claros, que hacen que lleguen documentos incompletos y se devuelvan.
-  \item Falta de seguimiento en línea y de avisos cuando la solicitud cambia de estado.
-  \item Ausencia de tiempos máximos de respuesta y de indicadores visibles.
-  \item Información dispersa sobre cada trámite.
-  \item Certificados solo en español, que obligan a pagar una traducción oficial.
+  \item \textbf{Procesos:} aprobaciones manuales en cadena, procesos sin documentar,
+  requisitos poco claros y ausencia de tiempos máximos de respuesta.
+  \item \textbf{Tecnología:} sistemas que no se integran, falta de seguimiento en línea,
+  certificados sin mecanismo de verificación y formularios en papel o PDF.
+  \item \textbf{Políticas y normas:} certificados solo en español, sin plantillas en inglés,
+  traducción oficial costosa y un reglamento que exige firmas físicas.
+  \item \textbf{Personal administrativo:} atención solo presencial, conocimiento del trámite
+  concentrado en pocas personas, picos de demanda al inicio del semestre y poco personal para
+  atenderla.
+  \item \textbf{Estudiantes:} hacen el trámite a última hora, usan poco los canales en línea,
+  entregan documentos incompletos y desconocen el procedimiento.
+  \item \textbf{Comunicación:} canales que no responden, ausencia de avisos de cambio de
+  estado, respuestas lentas por correo e información dispersa.
 \end{itemize}
+
+Los \textbf{efectos} recaen sobre el estudiante y sobre la institución: se pierden
+convocatorias, becas, intercambios y fechas de matrícula; el estudiante paga la traducción
+oficial de sus documentos y gasta tiempo y dinero en desplazamientos; se atrasa su plan de
+estudios o su grado; el personal administrativo se sobrecarga, y crecen la frustración y la
+mala imagen de la universidad.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figuras/ishikawa.png}
+  \caption{Diagrama de Ishikawa del problema, con seis categorías de causas y sus efectos. La
+  estrella marca las causas respaldadas por la literatura revisada.}
+  \label{fig:ishikawa}
+\end{figure*}
 
 El hueco que aborda este trabajo no es la falta de normas o de tecnología, sino la falta de
 una herramienta integrada que lleve estos trámites concretos a un flujo en línea, con
@@ -218,31 +232,56 @@ pregrado.
 % ======================================================================================
 La propuesta es \textbf{Trámite Claro}, una plataforma web con tres roles: estudiante,
 funcionario (adscrito a una dependencia) y administrador. La Tabla~\ref{tab:causas} relaciona
-cada causa del diagrama de Ishikawa con la funcionalidad que la ataca.
+cada una de las 24 causas del diagrama de Ishikawa con la funcionalidad que la ataca.
 
-\begin{table}[t]
+\begin{table*}[t]
   \centering
-  \caption{Causas del problema y funcionalidad que las ataca}
+  \caption{Causas del diagrama de Ishikawa y funcionalidad de Trámite Claro que las ataca}
   \label{tab:causas}
   \footnotesize
-  \renewcommand{\arraystretch}{1.15}
-  \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X@{}}
     \toprule
-    \textbf{Causa} & \textbf{Funcionalidad} \\
+    \textbf{Categoría} & \textbf{Causa} & \textbf{Cómo la ataca el prototipo} \\
     \midrule
-    Formularios en papel o PDF & Radicación 100\,\% en línea \\
-    Requisitos poco claros & Lista de requisitos y validación de documentos antes de radicar \\
-    Sin seguimiento en línea & Línea de tiempo con etapa, dependencia y días transcurridos \\
-    Sin avisos de cambio de estado & Notificaciones en la aplicación y por correo \\
-    Aprobaciones manuales en cadena & Flujo de etapas configurable por trámite \\
-    Sin firma electrónica & Certificado digital con código de verificación y QR \\
-    Certificados solo en español & Certificados en español e inglés desde plantillas \\
-    Sin tiempos máximos & Plazo por etapa y alertas de vencimiento \\
-    Indicadores poco visibles & Tablero de tiempos por trámite y por etapa \\
-    Información dispersa & Catálogo único con guía paso a paso \\
+    \multirow{4}{2.6cm}{Procesos}
+      & Aprobaciones manuales en cadena & Flujo de etapas configurable por trámite, con bandeja por dependencia \\
+      & Procesos sin documentar & Cada trámite queda modelado en el sistema: etapas, responsables, requisitos y plazos \\
+      & Requisitos poco claros & Catálogo con requisitos y validación de documentos antes de radicar \\
+      & Sin tiempos máximos de respuesta & Plazo por etapa en días hábiles y alertas de vencimiento \\
+    \midrule
+    \multirow{4}{2.6cm}{Tecnología}
+      & Sistemas que no se integran & Plataforma única para radicar, revisar y certificar; la integración con el sistema académico real queda como trabajo futuro \\
+      & Sin seguimiento en línea & Línea de tiempo con etapa, dependencia y días transcurridos \\
+      & Certificados sin verificación & Código de verificación, QR y página pública de verificación \\
+      & Formularios en papel o PDF & Radicación 100\,\% en línea con carga de archivos validados \\
+    \midrule
+    \multirow{4}{2.6cm}{Políticas y normas}
+      & Certificados solo en español & Certificados en español, en inglés o en ambos idiomas \\
+      & Sin plantillas en inglés & Plantillas bilingües editables desde la administración \\
+      & Traducción oficial costosa & El certificado en inglés se emite sin costo adicional \\
+      & Reglamento exige firmas físicas & Fuera del alcance del software: requiere un cambio normativo; el prototipo propone la verificación por código \\
+    \midrule
+    \multirow{4}{2.6cm}{Personal administrativo}
+      & Atención solo presencial & Todo el trámite se hace en línea \\
+      & Conocimiento en pocas personas & Flujo, requisitos e historial quedan en el sistema y no dependen de una persona \\
+      & Picos al inicio de semestre & Bandeja ordenada por antigüedad y alertas de plazo \\
+      & Poco personal para la demanda & Indicadores de tiempos y cuellos de botella para dimensionar la carga (no la resuelve por sí solo) \\
+    \midrule
+    \multirow{4}{2.6cm}{Estudiantes}
+      & Hacen el trámite a última hora & Tiempo estimado y plazos visibles en el catálogo \\
+      & Poco uso de canales en línea & Interfaz sencilla, accesible y bilingüe \\
+      & Entregan documentos incompletos & No se puede radicar sin los documentos obligatorios \\
+      & Desconocen el procedimiento & Guía paso a paso de cada trámite \\
+    \midrule
+    \multirow{4}{2.6cm}{Comunicación}
+      & Canales que no responden & Notificaciones automáticas en cada cambio de estado \\
+      & Sin avisos de cambio de estado & Notificaciones en la aplicación y por correo \\
+      & Respuestas lentas por correo & Comentarios de la dependencia dentro de la solicitud \\
+      & Información dispersa & Catálogo único de trámites \\
     \bottomrule
   \end{tabularx}
-\end{table}
+\end{table*}
 
 \subsection{Flujo del trámite}
 La Fig.~\ref{fig:flujo} muestra el proceso para una homologación. El estudiante inicia
@@ -490,9 +529,9 @@ La Tabla~\ref{tab:cronograma} distribuye las actividades en un semestre de 16 se
   \centering
   \caption{Cronograma de actividades (semanas del semestre)}
   \label{tab:cronograma}
-  \footnotesize
+  \scriptsize
   \setlength{\tabcolsep}{2.6pt}
-  \renewcommand{\arraystretch}{1.12}
+  \renewcommand{\arraystretch}{1.0}
   \newcommand{\x}{\cellcolor{verde!70}}
   \begin{tabular}{@{}l*{16}{c}@{}}
     \toprule
@@ -578,8 +617,6 @@ tarifa de referencia. Los valores son estimaciones, no cotizaciones.
 
 % ======================================================================================
 \begin{thebibliography}{99}
-\footnotesize
-\setlength{\itemsep}{1pt}
 
 \bibitem{ishikawa}
 K. Ishikawa, \emph{Guide to Quality Control}, 2nd ed. Tokyo, Japan: Asian Productivity
